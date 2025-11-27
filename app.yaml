@@ -1,0 +1,17 @@
+runtime: python39
+entrypoint: gunicorn -b :$PORT app:app
+
+handlers:
+- url: /.*
+  script: auto
+  secure: always  # Force HTTPS
+
+# Environment variables for the application
+env_variables:
+  GCS_BUCKET: "user-avatar-bucket"
+  AUTH0_CLIENT_ID: "G3g56CYezigEZV7JUvWyi3HODqnaykk8"
+  AUTH0_CLIENT_SECRET: "g-Db9yY-W_dSY99bnzrud9TridESqg111MuKmvPCGowBLXBWXeDvq1V7Mi5Q9E7a"
+  AUTH0_DOMAIN: "dev-yq884etznwa68n32.us.auth0.com"
+  GOOGLE_APPLICATION_CREDENTIALS: "/workspace/newkey.json"
+  SECRET_KEY: "cf01a0e585908a1c69522fdc0d675474496344374de520e6"
+  DEBUG: "false"
